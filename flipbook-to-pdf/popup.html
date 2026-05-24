@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  width:270px;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:13px;color:#1a1a1a;background:#fff;
+  padding:14px 16px 12px;
+}
+
+.title{font-size:15px;font-weight:600;margin-bottom:13px;}
+
+/* Form grid: label | input */
+.form-grid{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  row-gap:8px;
+  column-gap:14px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.lbl{color:#555;white-space:nowrap;user-select:none;}
+.inp{
+  width:100%;padding:5px 8px;
+  border:0.5px solid #c8c8c8;border-radius:5px;
+  font-size:13px;color:#1a1a1a;background:#fafafa;
+  outline:none;transition:border-color 0.15s;
+}
+.inp:focus{border-color:#1a1a1a;background:#fff;}
+.inp[type=number]{text-align:right;-moz-appearance:textfield;}
+.inp[type=number]::-webkit-inner-spin-button,
+.inp[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;}
+
+hr{border:none;border-top:0.5px solid #eee;margin:2px 0 11px;}
+
+/* Buttons */
+.btn-row{display:flex;gap:7px;margin-bottom:9px;}
+.btn{
+  padding:8px 12px;border-radius:6px;font-size:13px;font-weight:500;
+  cursor:pointer;border:0.5px solid transparent;transition:opacity 0.15s;
+  flex:1;
+}
+.btn:disabled{opacity:0.38;cursor:not-allowed;}
+.btn:not(:disabled):hover{opacity:0.82;}
+.btn-start{background:#1a1a1a;color:#fff;}
+.btn-stop {background:#f0f0f0;color:#444;border-color:#e0e0e0;flex:0 0 auto;padding:8px 14px;display:none;}
+
+/* Progress bar */
+.bar-wrap{display:none;margin-bottom:8px;}
+.bar-bg{height:3px;background:#eee;border-radius:2px;overflow:hidden;}
+.bar-fill{height:100%;background:#1a1a1a;width:0%;transition:width 0.25s;}
+
+/* Tip */
+.tip{font-size:11px;color:#bbb;line-height:1.55;margin-bottom:7px;}
+
+/* Status */
+.status{font-size:12px;color:#aaa;min-height:17px;line-height:17px;}
+.status.busy{color:#3b82f6;}
+.status.ok  {color:#16a34a;}
+.status.err {color:#dc2626;}
+.status.warn{color:#d97706;}
+</style>
+</head>
+<body>
+
+<div class="title">Flipbook to PDF</div>
+
+<div class="form-grid">
+  <span class="lbl">Range</span>
+  <select class="inp" id="inp-range">
+    <option value="all">All pages</option>
+    <option value="custom" selected>Custom</option>
+  </select>
+
+  <span class="lbl">Pages</span>
+  <input class="inp" id="inp-pages" type="number" min="1" max="9999" value="10">
+
+  <span class="lbl">Delay (ms)</span>
+  <input class="inp" id="inp-delay" type="number" min="0" max="30000" value="100">
+
+  <span class="lbl">Start page</span>
+  <input class="inp" id="inp-start" type="number" min="1" max="9999" value="1">
+
+  <span class="lbl">Capture</span>
+  <select class="inp" id="inp-area">
+    <option value="book" selected>Book only</option>
+    <option value="window">Whole window</option>
+  </select>
+
+  <span class="lbl">Split spread</span>
+  <select class="inp" id="inp-split">
+    <option value="off" selected>No</option>
+    <option value="on">Yes (2 pages)</option>
+  </select>
+
+  <span class="lbl">Filename</span>
+  <input class="inp" id="inp-name" type="text" value="flipbook.pdf" placeholder="output.pdf">
+</div>
+
+<hr>
+
+<div class="btn-row">
+  <button class="btn btn-start" id="btn-start">Start capture</button>
+  <button class="btn btn-stop"  id="btn-stop">Stop</button>
+</div>
+
+<div class="bar-wrap" id="bar-wrap">
+  <div class="bar-bg"><div class="bar-fill" id="bar-fill"></div></div>
+</div>
+
+<div class="tip">Tip: open the flipbook, click inside it, go to the first page, then start.</div>
+
+<div class="status" id="status"></div>
+<div class="status" id="status2"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>

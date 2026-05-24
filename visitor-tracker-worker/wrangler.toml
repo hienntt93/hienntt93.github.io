@@ -1,0 +1,13 @@
+# 1) npx wrangler login
+# 2) npx wrangler d1 create site-visits  → copy database_id into [[d1_databases]] below
+# 3) npx wrangler d1 execute site-visits --remote --file=./schema.sql
+# 4) npx wrangler secret put STATS_SECRET   # random string; required for GET /stats
+# 5) npx wrangler deploy
+name = "hien-site-views"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "site-visits"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

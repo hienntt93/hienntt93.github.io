@@ -37,6 +37,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .save-indicator.show{opacity:1;}
 .streak-chip{font-size:12px;padding:3px 10px;border-radius:10px;background:var(--bg2);border:0.5px solid var(--border);color:var(--text2);}
 .streak-chip strong{color:var(--text);}
+.viewer-badge{font-size:11px;padding:3px 10px;border-radius:10px;background:var(--en-bg);color:var(--en);border:0.5px solid var(--en);}
 .tab-nav-btn{padding:5px 14px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text2);cursor:pointer;font-size:13px;transition:all 0.15s;}
 .tab-nav-btn:hover{background:var(--bg2);}
 .tab-nav-btn.active{background:var(--text);color:var(--bg);border-color:transparent;}
@@ -177,7 +178,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div class="login-card">
     <div class="login-icon">&#128218;</div>
     <div class="login-title">Study tracker</div>
-    <div class="login-sub">English (IELTS 6&#8594;8) + Italian (0&#8594;A2)<br>120-day curriculum</div>
+    <div class="login-sub">English (IELTS 6&#8594;8) + Italian (0&#8594;A2)<br>120-day curriculum<br><span style="color:var(--text3);font-size:12px;">Full password: track progress. Viewer password: plan only (no edits).</span></div>
     <label class="login-label">Password</label>
     <input type="password" class="login-input" id="pw-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()">
     <button class="login-btn" onclick="login()">Enter</button>
@@ -192,6 +193,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="app-title">Study tracker &#8212; EN + IT</div>
     <div class="header-right">
       <span class="save-indicator" id="save-indicator">Saved &#10003;</span>
+      <span class="viewer-badge" id="viewer-badge" style="display:none;">View only</span>
       <span id="streak-display"></span>
       <button class="tab-nav-btn active" id="nav-study" onclick="showTab('study')">Study</button>
       <button class="tab-nav-btn" id="nav-review" onclick="showTab('review')">Review</button>
@@ -282,7 +284,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
         <span class="notes-day-label">Day notes <span id="notes-day-lbl" style="color:var(--text2);font-weight:400;"></span></span>
         <span class="notes-save-hint">Auto-saved <span class="notes-saved-badge" id="notes-saved-badge">&#10003;</span></span>
       </div>
-      <textarea class="notes-textarea" id="notes-textarea" placeholder="Reflections, errors to fix, words to review, anything worth remembering for this day…" oninput="saveNote()"></textarea>
+      <textarea class="notes-textarea" id="notes-textarea" data-ph-owner="Reflections, errors to fix, words to review, anything worth remembering for this day…" placeholder="Reflections, errors to fix, words to review, anything worth remembering for this day…" oninput="saveNote()"></textarea>
     </div>
 
     <div class="review-section">
@@ -304,8 +306,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 <script>
 // ── PASSWORD ──────────────────────────────────────────────────
-// Change this default via: node set-password.js <newpassword>
+// Owner: node set-password.js <ownerPassword> [<viewerPassword>]
+// Viewer: browse the 120-day plan only; no task/notes/progress changes.
 const PASSWORD_DEFAULT = "mynewpassword";
+const PASSWORD_VIEWER = "view-plan-guest";
 const S_AUTH = "lst_auth_v1";
 const S_TASKS = "lst_tasks_v1";
 const S_DAY = "lst_day_v1";
@@ -314,6 +318,16 @@ const S_PW = "lst_pw_custom";
 
 function getPassword() {
   return localStorage.getItem(S_PW) || PASSWORD_DEFAULT;
+}
+function isOwnerSession() {
+  const a = localStorage.getItem(S_AUTH);
+  return a === "owner" || a === "1";
+}
+function applyViewerSession() {
+  isViewer = true;
+  currentDay = 1;
+  done = {};
+  notes = {};
 }
 
 // ── SETUP ────────────────────────────────────────────────────
@@ -330,7 +344,13 @@ function setupPassword() {
 function login() {
   const v = document.getElementById('pw-input').value;
   if (v === getPassword()) {
-    localStorage.setItem(S_AUTH, "1");
+    isViewer = false;
+    localStorage.setItem(S_AUTH, "owner");
+    document.getElementById('login-err').style.display = 'none';
+    showApp();
+  } else if (v === PASSWORD_VIEWER) {
+    applyViewerSession();
+    localStorage.setItem(S_AUTH, "viewer");
     document.getElementById('login-err').style.display = 'none';
     showApp();
   } else {
@@ -342,18 +362,22 @@ function logout() { localStorage.removeItem(S_AUTH); location.reload(); }
 function showApp() {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
+  const vb = document.getElementById('viewer-badge');
+  if (vb) vb.style.display = isViewer ? 'inline-block' : 'none';
   render();
   renderReview();
 }
 
 // ── STATE ─────────────────────────────────────────────────────
 const TOTAL = 120;
+let isViewer = false;
 let currentDay = parseInt(localStorage.getItem(S_DAY) || '1');
 let done = JSON.parse(localStorage.getItem(S_TASKS) || '{}');
 let notes = JSON.parse(localStorage.getItem(S_NOTES) || '{}');
 let activeTab = 'study';
 
 function save() {
+  if (isViewer) return;
   localStorage.setItem(S_TASKS, JSON.stringify(done));
   localStorage.setItem(S_DAY, String(currentDay));
   flashSave();
@@ -366,6 +390,7 @@ function flashSave() {
   el._t = setTimeout(() => el.classList.remove('show'), 1200);
 }
 function saveNote() {
+  if (isViewer) return;
   const v = document.getElementById('notes-textarea').value;
   if (v.trim()) notes[currentDay] = v;
   else delete notes[currentDay];
@@ -747,7 +772,7 @@ function renderTasks(tasks, prefix) {
     const key = currentDay+"-"+prefix+i;
     const checked = !!done[key];
     return '<div class="task-card'+(checked?' done':'')+'">'+
-      '<input type="checkbox" class="task-check"'+(checked?' checked':'')+' onchange="toggleTask(\''+key+'\')">'+
+      '<input type="checkbox" class="task-check"'+(checked?' checked':'')+' onchange="toggleTask(\''+key+'\')"'+(isViewer?' disabled':'')+'>'+
       '<div class="task-body">'+
         '<div class="task-top">'+
           '<span class="task-lbl">'+t.label+'</span>'+
@@ -847,7 +872,10 @@ function renderReview() {
 
   // Notes
   document.getElementById('notes-day-lbl').textContent = '— Day '+currentDay;
-  document.getElementById('notes-textarea').value = notes[currentDay] || '';
+  const nta = document.getElementById('notes-textarea');
+  nta.value = isViewer ? '' : (notes[currentDay] || '');
+  nta.readOnly = isViewer;
+  nta.placeholder = isViewer ? 'Not available in view-only mode.' : (nta.getAttribute('data-ph-owner') || '');
 
   // Roadmap
   const enPhases = [
@@ -921,6 +949,7 @@ function goToDay(d) {
 
 // ── CONTROLS ──────────────────────────────────────────────────
 function toggleTask(key) {
+  if (isViewer) return;
   done[key] = !done[key];
   if (!done[key]) delete done[key];
   render();
@@ -936,7 +965,12 @@ function jumpTo() {
 const params = new URLSearchParams(window.location.search);
 if (params.has('setup')) {
   document.getElementById('setup-screen').style.display = 'flex';
-} else if (localStorage.getItem(S_AUTH)==="1") {
+} else if (localStorage.getItem(S_AUTH) === 'viewer') {
+  applyViewerSession();
+  showApp();
+} else if (isOwnerSession()) {
+  if (localStorage.getItem(S_AUTH) === '1') localStorage.setItem(S_AUTH, 'owner');
+  isViewer = false;
   showApp();
 } else {
   document.getElementById('login-screen').style.display = 'flex';
