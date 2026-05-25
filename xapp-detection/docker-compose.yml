@@ -1,0 +1,79 @@
+version: "3.9"
+
+# Near-RT RIC Environment — Mac M1 / Apple Silicon (linux/arm64)
+# Services: RIC Platform, E2 Nodes (5 gNBs), 45 xApps, Detection Engine, Dashboard
+
+x-ric-env: &ric-env
+  RIC_URL: http://ric-platform:8001
+  DETECTION_URL: http://detection-engine:8003
+  LOG_LEVEL: INFO
+
+services:
+  # ── Core Platform ───────────────────────────────────────────────────────────
+  ric-platform:
+    build: {context: ., dockerfile: ric-platform/Dockerfile}
+    platform: linux/arm64
+    container_name: near-rt-ric
+    ports: ["8001:8001"]
+    environment:
+      <<: *ric-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── E2 Nodes (5 simulated gNBs) ─────────────────────────────────────────────
+  e2-nodes:
+    build: {context: ., dockerfile: e2-nodes/Dockerfile}
+    platform: linux/arm64
+    container_name: e2-node-simulator
+    ports: ["8002:8002"]
+    environment:
+      <<: *ric-env
+      N_NODES: "5"
+      N_CELLS_PER_NODE: "3"
+      N_UES_PER_CELL: "30"
+    depends_on:
+      ric-platform: {condition: service_healthy}
+
+  # ── Detection Engine (standalone) ───────────────────────────────────────────
+  detection-engine:
+    build: {context: ., dockerfile: detection-engine/Dockerfile}
+    platform: linux/arm64
+    container_name: xapp-detector
+    ports: ["8003:8003"]
+    environment:
+      <<: *ric-env
+      DETECTION_WINDOW_SEC: "30"
+      ALERT_THRESHOLD: "0.55"
+    depends_on:
+      ric-platform: {condition: service_healthy}
+
+  # ── Web Dashboard ────────────────────────────────────────────────────────────
+  dashboard:
+    build: {context: ., dockerfile: docker/Dockerfile, target: dashboard}
+    platform: linux/arm64
+    container_name: ric-dashboard
+    ports: ["8080:8080"]
+    environment:
+      <<: *ric-env
+    depends_on: [ric-platform, detection-engine]
+
+  # ── Prometheus ───────────────────────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    platform: linux/arm64
+    ports: ["9090:9090"]
+    volumes: ["./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+
+  # ── Grafana ──────────────────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    platform: linux/arm64
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    depends_on: [prometheus]
+
+volumes: {}

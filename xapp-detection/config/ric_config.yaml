@@ -1,0 +1,72 @@
+ric:
+  id: near-rt-ric-01
+  version: "1.0.0"
+  e2_termination_port: 8001
+  # A1 interface port (Non-RT RIC policy injection)
+  a1_interface_port: 10020
+  # O1 interface port (OAM)
+  o1_interface_port: 830
+
+e2_nodes:
+  # Maximum E2 nodes that may be connected simultaneously
+  max_per_ric: 100
+  # Maximum active subscriptions a single xApp may hold per node
+  subscription_quota_per_xapp: 100
+  # Per-subscription indication buffer size (messages queued before dropping)
+  indication_buffer_size: 500
+  # Heartbeat timeout for E2 node liveness (seconds)
+  node_heartbeat_timeout_sec: 30
+  # Supported service models
+  service_models:
+    - KPM
+    - RC
+    - CCC
+    - NI
+    - RSM
+
+xapps:
+  # Maximum number of xApps that may be registered simultaneously
+  max_registered: 100
+  # Whether xApps must present a signed API token on registration
+  api_token_required: false
+  # Heartbeat period the platform expects from each xApp (seconds)
+  heartbeat_interval_sec: 10
+  # Time without heartbeat before marking an xApp as inactive
+  heartbeat_timeout_sec: 30
+  # Maximum E2 control messages per xApp per second (rate limiting)
+  max_control_rate_hz: 50.0
+  # Maximum SDL writes per xApp per second
+  max_sdl_write_rate_hz: 100.0
+
+sdl:
+  # Backend driver: 'memory' (in-process) or 'redis'
+  backend: memory
+  # Redis connection URI (only used when backend = redis)
+  redis_url: redis://localhost:6379/0
+  # Default TTL for SDL entries that do not specify one (seconds; 0 = no TTL)
+  default_ttl_sec: 0
+
+detection:
+  enabled: true
+  engine_url: http://detection-engine:8003
+  # How often the RIC platform pushes xApp telemetry to the detection engine
+  telemetry_push_interval_sec: 5
+  # Anomaly score above which an ALERT is raised (0–100 scale)
+  alert_threshold: 55
+  # Detection window used for rate-based features (seconds)
+  detection_window_sec: 30
+  # Whether to automatically suspend xApps that exceed the alert threshold
+  auto_suspend_on_alert: false
+
+logging:
+  level: INFO
+  # Additional per-module overrides
+  modules:
+    xapp_sdk: WARNING
+    detection: DEBUG
+
+metrics:
+  # Prometheus scrape endpoint exposed by the RIC platform
+  prometheus_port: 8091
+  # Scrape interval hint for Prometheus (seconds)
+  scrape_interval_sec: 15
