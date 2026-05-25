@@ -1,0 +1,19 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'ric-platform'
+    static_configs:
+      - targets: ['ric-platform:9091']
+    metrics_path: /metrics
+
+  - job_name: 'detection-engine'
+    static_configs:
+      - targets: ['detection-engine:9092']
+    metrics_path: /metrics
+
+  - job_name: 'dashboard'
+    static_configs:
+      - targets: ['dashboard:9093']
+    metrics_path: /metrics

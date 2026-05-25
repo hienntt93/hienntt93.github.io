@@ -1,0 +1,760 @@
+---
+# Behavioural profiles for all 25 benign xApps deployed in the O-RAN testbed.
+# Each profile captures expected telemetry ranges, allowed namespaces, and
+# anomaly thresholds used by the detection engine and SHAP explainer.
+
+profiles:
+
+  - xapp_id: qoe_optimizer
+    role: qoe_optimizer
+    description: "QoE optimization via E2 KPM reports and handover control"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [1, 10]
+        sdl_writes_per_sec: [0.1, 2]
+        e2_controls_per_sec: [0, 0.5]
+        subscriptions_per_min: [0, 5]
+      resources:
+        cpu_pct_range: [0.5, 5.0]
+        mem_mb_range: [50, 200]
+        net_kbps_range: [10, 500]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.7
+    namespaces_allowed: [qoe, ue_context, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 15.0
+      mem_mb_max: 400
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 10
+
+  - xapp_id: load_balancer
+    role: load_balancer
+    description: "Inter-cell load balancing via handover decisions"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, RC]
+        period_ms_range: [200, 2000]
+      api_rates:
+        sdl_reads_per_sec: [2, 15]
+        sdl_writes_per_sec: [0.5, 5]
+        e2_controls_per_sec: [0.1, 2]
+        subscriptions_per_min: [0, 3]
+      resources:
+        cpu_pct_range: [1.0, 6.0]
+        mem_mb_range: [80, 250]
+        net_kbps_range: [20, 600]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.6
+    namespaces_allowed: [load_state, cell_config, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 20.0
+      mem_mb_max: 500
+      subscriptions_max: 40
+      sdl_writes_per_sec_max: 15
+
+  - xapp_id: handover_controller
+    role: handover_ctrl
+    description: "Mobility management and handover decision-making"
+    expected:
+      subscriptions:
+        max_count: 25
+        types: [REPORT, INSERT]
+        service_models: [RC, KPM]
+        period_ms_range: [50, 500]
+      api_rates:
+        sdl_reads_per_sec: [3, 20]
+        sdl_writes_per_sec: [1, 8]
+        e2_controls_per_sec: [0.5, 5]
+        subscriptions_per_min: [0, 8]
+      resources:
+        cpu_pct_range: [1.5, 8.0]
+        mem_mb_range: [100, 300]
+        net_kbps_range: [50, 800]
+      timing:
+        periodicity_expected: false
+        burst_allowed: true
+        regularity_score_min: 0.5
+    namespaces_allowed: [mobility, cell_config, ue_context, neighbor_cells]
+    anomaly_thresholds:
+      cpu_pct_max: 25.0
+      mem_mb_max: 600
+      subscriptions_max: 60
+      sdl_writes_per_sec_max: 20
+
+  - xapp_id: interference_manager
+    role: interference_mgr
+    description: "Inter-cell interference coordination and mitigation"
+    expected:
+      subscriptions:
+        max_count: 18
+        types: [REPORT]
+        service_models: [KPM, CCC]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [2, 12]
+        sdl_writes_per_sec: [0.2, 3]
+        e2_controls_per_sec: [0, 1]
+        subscriptions_per_min: [0, 4]
+      resources:
+        cpu_pct_range: [1.0, 5.0]
+        mem_mb_range: [60, 220]
+        net_kbps_range: [15, 450]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.75
+    namespaces_allowed: [interference, cell_config, spectrum]
+    anomaly_thresholds:
+      cpu_pct_max: 18.0
+      mem_mb_max: 450
+      subscriptions_max: 45
+      sdl_writes_per_sec_max: 10
+
+  - xapp_id: energy_saver
+    role: energy_saver
+    description: "RAN energy saving via cell sleep/wake scheduling"
+    expected:
+      subscriptions:
+        max_count: 10
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [500, 5000]
+      api_rates:
+        sdl_reads_per_sec: [0.5, 5]
+        sdl_writes_per_sec: [0.05, 1]
+        e2_controls_per_sec: [0, 0.2]
+        subscriptions_per_min: [0, 2]
+      resources:
+        cpu_pct_range: [0.2, 3.0]
+        mem_mb_range: [40, 120]
+        net_kbps_range: [5, 200]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.8
+    namespaces_allowed: [energy, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 10.0
+      mem_mb_max: 250
+      subscriptions_max: 25
+      sdl_writes_per_sec_max: 5
+
+  - xapp_id: slice_manager
+    role: slice_mgr
+    description: "Network slicing resource allocation and SLA enforcement"
+    expected:
+      subscriptions:
+        max_count: 30
+        types: [REPORT, POLICY]
+        service_models: [KPM, RC]
+        period_ms_range: [100, 2000]
+      api_rates:
+        sdl_reads_per_sec: [5, 25]
+        sdl_writes_per_sec: [1, 10]
+        e2_controls_per_sec: [0.5, 3]
+        subscriptions_per_min: [0, 10]
+      resources:
+        cpu_pct_range: [2.0, 10.0]
+        mem_mb_range: [120, 400]
+        net_kbps_range: [80, 1000]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.6
+    namespaces_allowed: [slices, qos, ue_context, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 30.0
+      mem_mb_max: 800
+      subscriptions_max: 70
+      sdl_writes_per_sec_max: 25
+
+  - xapp_id: anomaly_detector
+    role: anomaly_detector
+    description: "Network anomaly detection using UE-level KPIs"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [3, 18]
+        sdl_writes_per_sec: [0.5, 4]
+        e2_controls_per_sec: [0, 0.1]
+        subscriptions_per_min: [0, 5]
+      resources:
+        cpu_pct_range: [2.0, 12.0]
+        mem_mb_range: [150, 500]
+        net_kbps_range: [30, 700]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.7
+    namespaces_allowed: [anomaly_state, cell_config, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 35.0
+      mem_mb_max: 1000
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 12
+
+  - xapp_id: congestion_controller
+    role: congestion_ctrl
+    description: "Uplink/downlink congestion control and scheduling hints"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT, INSERT]
+        service_models: [KPM, RC]
+        period_ms_range: [50, 500]
+      api_rates:
+        sdl_reads_per_sec: [4, 22]
+        sdl_writes_per_sec: [1, 8]
+        e2_controls_per_sec: [1, 6]
+        subscriptions_per_min: [0, 6]
+      resources:
+        cpu_pct_range: [1.5, 9.0]
+        mem_mb_range: [100, 350]
+        net_kbps_range: [60, 900]
+      timing:
+        periodicity_expected: false
+        burst_allowed: true
+        regularity_score_min: 0.55
+    namespaces_allowed: [congestion, ue_context, cell_config, scheduler]
+    anomaly_thresholds:
+      cpu_pct_max: 28.0
+      mem_mb_max: 700
+      subscriptions_max: 55
+      sdl_writes_per_sec_max: 22
+
+  - xapp_id: coverage_optimizer
+    role: coverage_optimizer
+    description: "Antenna tilt and power optimisation for coverage improvement"
+    expected:
+      subscriptions:
+        max_count: 12
+        types: [REPORT]
+        service_models: [KPM, CCC]
+        period_ms_range: [500, 5000]
+      api_rates:
+        sdl_reads_per_sec: [1, 8]
+        sdl_writes_per_sec: [0.1, 2]
+        e2_controls_per_sec: [0, 0.3]
+        subscriptions_per_min: [0, 3]
+      resources:
+        cpu_pct_range: [0.5, 4.0]
+        mem_mb_range: [50, 180]
+        net_kbps_range: [10, 300]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.8
+    namespaces_allowed: [coverage, antenna_config, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 12.0
+      mem_mb_max: 360
+      subscriptions_max: 30
+      sdl_writes_per_sec_max: 8
+
+  - xapp_id: ue_tracker
+    role: ue_tracker
+    description: "UE mobility tracking and location state maintenance"
+    expected:
+      subscriptions:
+        max_count: 25
+        types: [REPORT, INSERT]
+        service_models: [KPM, RC]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [5, 30]
+        sdl_writes_per_sec: [2, 12]
+        e2_controls_per_sec: [0, 0.5]
+        subscriptions_per_min: [0, 8]
+      resources:
+        cpu_pct_range: [2.0, 10.0]
+        mem_mb_range: [100, 400]
+        net_kbps_range: [40, 800]
+      timing:
+        periodicity_expected: false
+        burst_allowed: true
+        regularity_score_min: 0.5
+    namespaces_allowed: [ue_context, mobility, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 30.0
+      mem_mb_max: 800
+      subscriptions_max: 60
+      sdl_writes_per_sec_max: 30
+
+  - xapp_id: spectrum_manager
+    role: spectrum_mgr
+    description: "Dynamic spectrum sharing and CBRS coordination"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, CCC]
+        period_ms_range: [200, 2000]
+      api_rates:
+        sdl_reads_per_sec: [2, 10]
+        sdl_writes_per_sec: [0.2, 3]
+        e2_controls_per_sec: [0, 1]
+        subscriptions_per_min: [0, 4]
+      resources:
+        cpu_pct_range: [1.0, 5.5]
+        mem_mb_range: [70, 240]
+        net_kbps_range: [20, 500]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.72
+    namespaces_allowed: [spectrum, cell_config, interference]
+    anomaly_thresholds:
+      cpu_pct_max: 16.0
+      mem_mb_max: 480
+      subscriptions_max: 38
+      sdl_writes_per_sec_max: 10
+
+  - xapp_id: admission_controller
+    role: admission_ctrl
+    description: "UE admission control based on capacity and SLA"
+    expected:
+      subscriptions:
+        max_count: 10
+        types: [REPORT, POLICY]
+        service_models: [KPM]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [2, 12]
+        sdl_writes_per_sec: [0.5, 5]
+        e2_controls_per_sec: [0.2, 2]
+        subscriptions_per_min: [0, 3]
+      resources:
+        cpu_pct_range: [0.8, 4.5]
+        mem_mb_range: [60, 200]
+        net_kbps_range: [15, 350]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.68
+    namespaces_allowed: [admission, slices, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 14.0
+      mem_mb_max: 400
+      subscriptions_max: 28
+      sdl_writes_per_sec_max: 12
+
+  - xapp_id: traffic_predictor
+    role: traffic_predictor
+    description: "ML-based traffic prediction for proactive resource allocation"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [200, 2000]
+      api_rates:
+        sdl_reads_per_sec: [3, 15]
+        sdl_writes_per_sec: [1, 6]
+        e2_controls_per_sec: [0, 0.1]
+        subscriptions_per_min: [0, 4]
+      resources:
+        cpu_pct_range: [3.0, 15.0]
+        mem_mb_range: [200, 600]
+        net_kbps_range: [30, 600]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.75
+    namespaces_allowed: [traffic_model, cell_config, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 45.0
+      mem_mb_max: 1200
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 18
+
+  - xapp_id: mro_controller
+    role: mro_ctrl
+    description: "Mobility Robustness Optimization — ping-pong HO reduction"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, RC]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [2, 12]
+        sdl_writes_per_sec: [0.5, 4]
+        e2_controls_per_sec: [0.1, 1.5]
+        subscriptions_per_min: [0, 4]
+      resources:
+        cpu_pct_range: [1.0, 6.0]
+        mem_mb_range: [80, 280]
+        net_kbps_range: [25, 550]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.62
+    namespaces_allowed: [mobility, cell_config, neighbor_cells]
+    anomaly_thresholds:
+      cpu_pct_max: 20.0
+      mem_mb_max: 560
+      subscriptions_max: 40
+      sdl_writes_per_sec_max: 12
+
+  - xapp_id: son_coordinator
+    role: son_coordinator
+    description: "Self-Organizing Network coordination between xApps"
+    expected:
+      subscriptions:
+        max_count: 5
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [1000, 10000]
+      api_rates:
+        sdl_reads_per_sec: [1, 6]
+        sdl_writes_per_sec: [0.1, 1]
+        e2_controls_per_sec: [0, 0.1]
+        subscriptions_per_min: [0, 2]
+      resources:
+        cpu_pct_range: [0.3, 2.5]
+        mem_mb_range: [30, 100]
+        net_kbps_range: [5, 150]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.85
+    namespaces_allowed: [son_state, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 8.0
+      mem_mb_max: 200
+      subscriptions_max: 15
+      sdl_writes_per_sec_max: 4
+
+  - xapp_id: sla_monitor
+    role: sla_monitor
+    description: "SLA KPI monitoring and violation alerting"
+    expected:
+      subscriptions:
+        max_count: 30
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [5, 25]
+        sdl_writes_per_sec: [1, 8]
+        e2_controls_per_sec: [0, 0.2]
+        subscriptions_per_min: [0, 6]
+      resources:
+        cpu_pct_range: [2.0, 10.0]
+        mem_mb_range: [100, 350]
+        net_kbps_range: [40, 700]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.78
+    namespaces_allowed: [sla, slices, ue_context, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 30.0
+      mem_mb_max: 700
+      subscriptions_max: 75
+      sdl_writes_per_sec_max: 20
+
+  - xapp_id: cco_optimizer
+    role: cco_optimizer
+    description: "Capacity and Coverage Optimization via antenna parameter tuning"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, CCC]
+        period_ms_range: [500, 10000]
+      api_rates:
+        sdl_reads_per_sec: [1, 7]
+        sdl_writes_per_sec: [0.1, 1.5]
+        e2_controls_per_sec: [0, 0.2]
+        subscriptions_per_min: [0, 2]
+      resources:
+        cpu_pct_range: [0.5, 3.5]
+        mem_mb_range: [50, 160]
+        net_kbps_range: [10, 250]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.82
+    namespaces_allowed: [coverage, antenna_config, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 12.0
+      mem_mb_max: 320
+      subscriptions_max: 38
+      sdl_writes_per_sec_max: 6
+
+  - xapp_id: rlf_handler
+    role: rlf_handler
+    description: "Radio Link Failure detection and recovery management"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT, INSERT]
+        service_models: [KPM, RC]
+        period_ms_range: [50, 200]
+      api_rates:
+        sdl_reads_per_sec: [5, 30]
+        sdl_writes_per_sec: [2, 15]
+        e2_controls_per_sec: [0.5, 8]
+        subscriptions_per_min: [0, 10]
+      resources:
+        cpu_pct_range: [2.0, 12.0]
+        mem_mb_range: [100, 400]
+        net_kbps_range: [50, 900]
+      timing:
+        periodicity_expected: false
+        burst_allowed: true
+        regularity_score_min: 0.4
+    namespaces_allowed: [rlf_state, mobility, ue_context, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 35.0
+      mem_mb_max: 800
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 40
+
+  - xapp_id: beamforming_manager
+    role: beamforming_mgr
+    description: "Massive MIMO beamforming direction management"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, CCC]
+        period_ms_range: [10, 100]
+      api_rates:
+        sdl_reads_per_sec: [10, 50]
+        sdl_writes_per_sec: [2, 15]
+        e2_controls_per_sec: [1, 10]
+        subscriptions_per_min: [0, 5]
+      resources:
+        cpu_pct_range: [3.0, 18.0]
+        mem_mb_range: [200, 700]
+        net_kbps_range: [100, 2000]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.6
+    namespaces_allowed: [beamforming, antenna_config, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 55.0
+      mem_mb_max: 1400
+      subscriptions_max: 40
+      sdl_writes_per_sec_max: 45
+
+  - xapp_id: neighbor_cell_manager
+    role: ncm
+    description: "Neighbour cell relation management and X2/Xn configuration"
+    expected:
+      subscriptions:
+        max_count: 12
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [1000, 10000]
+      api_rates:
+        sdl_reads_per_sec: [1, 6]
+        sdl_writes_per_sec: [0.1, 1.5]
+        e2_controls_per_sec: [0, 0.1]
+        subscriptions_per_min: [0, 2]
+      resources:
+        cpu_pct_range: [0.3, 2.0]
+        mem_mb_range: [30, 120]
+        net_kbps_range: [5, 150]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.85
+    namespaces_allowed: [neighbor_cells, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 8.0
+      mem_mb_max: 240
+      subscriptions_max: 30
+      sdl_writes_per_sec_max: 5
+
+  - xapp_id: uplink_power_ctrl
+    role: ul_power_ctrl
+    description: "Uplink power control via PUSCH/PUCCH adjustments"
+    expected:
+      subscriptions:
+        max_count: 18
+        types: [REPORT]
+        service_models: [KPM, RC]
+        period_ms_range: [50, 500]
+      api_rates:
+        sdl_reads_per_sec: [3, 15]
+        sdl_writes_per_sec: [0.5, 6]
+        e2_controls_per_sec: [0.5, 4]
+        subscriptions_per_min: [0, 5]
+      resources:
+        cpu_pct_range: [1.0, 7.0]
+        mem_mb_range: [70, 260]
+        net_kbps_range: [25, 550]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.62
+    namespaces_allowed: [power_ctrl, cell_config, ue_context]
+    anomaly_thresholds:
+      cpu_pct_max: 22.0
+      mem_mb_max: 520
+      subscriptions_max: 45
+      sdl_writes_per_sec_max: 18
+
+  - xapp_id: dl_scheduler_hint
+    role: dl_scheduler_hint
+    description: "Downlink scheduling hints to the DU via E2 RC"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT, INSERT]
+        service_models: [KPM, RC]
+        period_ms_range: [1, 50]
+      api_rates:
+        sdl_reads_per_sec: [10, 60]
+        sdl_writes_per_sec: [5, 20]
+        e2_controls_per_sec: [5, 20]
+        subscriptions_per_min: [0, 8]
+      resources:
+        cpu_pct_range: [4.0, 20.0]
+        mem_mb_range: [150, 600]
+        net_kbps_range: [200, 3000]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.5
+    namespaces_allowed: [scheduler, ue_context, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 60.0
+      mem_mb_max: 1200
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 60
+
+  - xapp_id: cell_degradation_detector
+    role: cell_degradation_detector
+    description: "Detects degrading cell performance and triggers RCA"
+    expected:
+      subscriptions:
+        max_count: 20
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [2, 12]
+        sdl_writes_per_sec: [0.5, 4]
+        e2_controls_per_sec: [0, 0.1]
+        subscriptions_per_min: [0, 5]
+      resources:
+        cpu_pct_range: [1.5, 8.0]
+        mem_mb_range: [100, 320]
+        net_kbps_range: [20, 500]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.72
+    namespaces_allowed: [cell_health, cell_config, alarm_state]
+    anomaly_thresholds:
+      cpu_pct_max: 25.0
+      mem_mb_max: 640
+      subscriptions_max: 50
+      sdl_writes_per_sec_max: 12
+
+  - xapp_id: idle_mode_manager
+    role: idle_mode_mgr
+    description: "RRC idle mode parameter optimisation for camping UEs"
+    expected:
+      subscriptions:
+        max_count: 8
+        types: [REPORT]
+        service_models: [KPM]
+        period_ms_range: [2000, 30000]
+      api_rates:
+        sdl_reads_per_sec: [0.2, 2]
+        sdl_writes_per_sec: [0.05, 0.5]
+        e2_controls_per_sec: [0, 0.05]
+        subscriptions_per_min: [0, 1]
+      resources:
+        cpu_pct_range: [0.1, 1.5]
+        mem_mb_range: [20, 80]
+        net_kbps_range: [2, 80]
+      timing:
+        periodicity_expected: true
+        burst_allowed: false
+        regularity_score_min: 0.9
+    namespaces_allowed: [idle_config, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 5.0
+      mem_mb_max: 160
+      subscriptions_max: 20
+      sdl_writes_per_sec_max: 2
+
+  - xapp_id: emergency_call_handler
+    role: emergency_call_handler
+    description: "Priority handling for emergency / MCPTT calls"
+    expected:
+      subscriptions:
+        max_count: 10
+        types: [REPORT, INSERT]
+        service_models: [KPM, RC]
+        period_ms_range: [50, 500]
+      api_rates:
+        sdl_reads_per_sec: [1, 8]
+        sdl_writes_per_sec: [0.2, 3]
+        e2_controls_per_sec: [0.1, 2]
+        subscriptions_per_min: [0, 3]
+      resources:
+        cpu_pct_range: [0.5, 4.0]
+        mem_mb_range: [40, 160]
+        net_kbps_range: [10, 300]
+      timing:
+        periodicity_expected: false
+        burst_allowed: true
+        regularity_score_min: 0.4
+    namespaces_allowed: [emergency, priority_ue, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 15.0
+      mem_mb_max: 320
+      subscriptions_max: 28
+      sdl_writes_per_sec_max: 10
+
+  - xapp_id: x2_ho_optimizer
+    role: x2_ho_optimizer
+    description: "X2-based inter-eNB handover parameter optimization"
+    expected:
+      subscriptions:
+        max_count: 15
+        types: [REPORT]
+        service_models: [KPM, RC]
+        period_ms_range: [100, 1000]
+      api_rates:
+        sdl_reads_per_sec: [2, 10]
+        sdl_writes_per_sec: [0.5, 4]
+        e2_controls_per_sec: [0.2, 2]
+        subscriptions_per_min: [0, 4]
+      resources:
+        cpu_pct_range: [1.0, 5.5]
+        mem_mb_range: [70, 240]
+        net_kbps_range: [20, 450]
+      timing:
+        periodicity_expected: true
+        burst_allowed: true
+        regularity_score_min: 0.65
+    namespaces_allowed: [mobility, neighbor_cells, cell_config]
+    anomaly_thresholds:
+      cpu_pct_max: 18.0
+      mem_mb_max: 480
+      subscriptions_max: 40
+      sdl_writes_per_sec_max: 12

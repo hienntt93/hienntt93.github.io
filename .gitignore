@@ -1,0 +1,3 @@
+xapp-detection/**/__pycache__
+xapp-detection/**/*.pyc
+xapp-detection/results/
