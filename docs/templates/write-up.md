@@ -35,5 +35,5 @@ Content…
 
 ---
 
-**Part of series:** [Series Name](/hien-cybersecurity/research/threat-research-series/#series-slug)  
+**Part of series:** [Series Name](/research/threat-research-series/#series-slug)  
 **Related:** [Case studies](/hien-cybersecurity/case-studies/) · [Services](/hien-cybersecurity/services/)

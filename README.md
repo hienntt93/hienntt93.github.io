@@ -71,6 +71,7 @@ hienntt93.github.io/
 ├── index.html       # Single-page landing (nav, hero, services, proof, blog, tools, process, pricing, FAQ, explore, contact)
 ├── styles.css       # All styles (dark theme, responsive)
 ├── assets/          # Icons, SVGs (e.g. icon-shield.svg)
+├── research/        # Research index, threat series, write-ups (static HTML). Not in hien-cybersecurity/: every deploy of the consulting site replaces that folder
 └── README.md        # This file
 ```
 
