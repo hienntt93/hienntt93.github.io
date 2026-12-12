@@ -1,0 +1,6 @@
+# macOS metadata
+.DS_Store
+._*
+
+# local editor and tool settings
+.claude/
