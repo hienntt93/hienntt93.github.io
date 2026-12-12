@@ -1,463 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>
-    (function() {
-      var stored = localStorage.getItem('theme');
-      var prefersLight = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      var theme = stored === 'light' || stored === 'dark' ? stored : (prefersLight ? 'light' : 'dark');
-      document.documentElement.dataset.theme = theme;
-    })();
-  </script>
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-  <title>Hien Nguyen | Security Engineer &amp; Consultant — SaaS, Fintech, Cloud &amp; AppSec</title>
-  <meta name="description" content="Security engineer and consultant with 7+ years. Helps SaaS and fintech teams reduce risk, find attack paths, and prepare for audits. Cloud security (AWS, GCP), web and API security, penetration testing, Kubernetes, DevSecOps." />
-  <meta name="author" content="Hien Nguyen" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://hienntt93.github.io/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hienntt93.github.io/" />
-  <meta property="og:title" content="Hien Nguyen | Security Engineer &amp; Consultant — SaaS, Fintech, Cloud &amp; AppSec" />
-  <meta property="og:description" content="7+ years helping SaaS and fintech teams reduce risk, find attack paths, and prepare for audits. Cloud security, web/API security, penetration testing, Kubernetes, DevSecOps." />
-  <meta property="og:image" content="https://hienntt93.github.io/assets/og.png" />
-  <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hien Nguyen | Security Engineer &amp; Consultant — SaaS, Fintech, Cloud &amp; AppSec" />
-  <meta name="twitter:description" content="7+ years helping SaaS and fintech teams reduce risk, find attack paths, and prepare for audits. Cloud security, web/API security, penetration testing, Kubernetes, DevSecOps." />
-  <meta name="twitter:image" content="https://hienntt93.github.io/assets/og.png" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://hienntt93.github.io/#website",
-        "url": "https://hienntt93.github.io/",
-        "name": "Hien Nguyen — Security Engineer",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://hienntt93.github.io/#person",
-        "name": "Hien Nguyen",
-        "url": "https://hienntt93.github.io/",
-        "email": "mailto:hienntt.kma@gmail.com",
-        "jobTitle": "Security Engineer, Security Consultant",
-        "sameAs": [
-          "https://github.com/hienntt93",
-          "https://linkedin.com/in/hienntt"
-        ]
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://hienntt93.github.io/#consulting",
-        "name": "Hien Nguyen Cybersecurity",
-        "url": "https://hienntt93.github.io/hien-cybersecurity/",
-        "description": "Security consulting for SaaS and fintech teams: cloud security audits (AWS/GCP), web and API security testing, Kubernetes security, DevSecOps security, and security architecture.",
-        "provider": { "@id": "https://hienntt93.github.io/#person" }
-      }
-    ]
-  }
-  </script>
-
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="/assets/visitor-track.js" defer data-tracker="https://REPLACE-ME.workers.dev"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="index, follow">
+<title>Hien Nguyen: security engineer, application and cloud security</title>
+<meta name="description" content="Security engineer and researcher in application, API and cloud security. Security roles at VNPT Technology, 1Pay and Fossil Group from 2016 to 2023; Master’s degree in Cybersecurity at the University of Padova, expected April 2027.">
+<link rel="canonical" href="https://hienntt93.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://hienntt93.github.io/">
+<meta property="og:title" content="Hien Nguyen: security engineer, application and cloud security">
+<meta property="og:description" content="Security engineer and researcher in application, API and cloud security. Security roles at VNPT Technology, 1Pay and Fossil Group from 2016 to 2023; Master’s degree in Cybersecurity at the University of Padova, expected April 2027.">
+<meta property="og:image" content="https://hienntt93.github.io/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hien Nguyen: security engineer and researcher in application, API and cloud security">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/hn-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/front-page.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": "https://hienntt93.github.io/#website", "url": "https://hienntt93.github.io/", "name": "Hien Nguyen", "inLanguage": "en" },
+    {
+      "@type": "Person",
+      "@id": "https://hienntt93.github.io/#person",
+      "name": "Hien Nguyen",
+      "url": "https://hienntt93.github.io/",
+      "email": "mailto:hienntt.kma@gmail.com",
+      "jobTitle": "Security Engineer",
+      "address": { "@type": "PostalAddress", "addressLocality": "Padova", "addressCountry": "IT" },
+      "knowsAbout": ["Application security", "API security", "Penetration testing", "Cloud security", "Amazon Web Services", "Google Cloud", "Kubernetes", "DevSecOps", "O-RAN security"],
+      "worksFor": { "@type": "Organization", "name": "Hien Nguyen Cybersecurity", "url": "https://hienntt93.github.io/hien-cybersecurity/" },
+      "sameAs": ["https://github.com/hienntt93", "https://www.linkedin.com/in/hienntt/"]
+    }
+  ]
+}
+</script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="./" class="logo">Hien Nguyen</a>
-      <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#specialization">Specialization</a>
-        <a href="#proof">Proof</a>
-        <a href="#impact">Impact</a>
-        <a href="#tools">Tools</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#featured-research">Research</a>
-        <a href="#contact">Contact</a>
-        <button type="button" class="theme-toggle" id="theme-toggle-btn" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
-          <span class="theme-toggle-icon theme-toggle-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-          <span class="theme-toggle-icon theme-toggle-sun" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
-        </button>
-        <a href="/hien-cybersecurity/" class="btn btn-primary btn-nav">Services &amp; Case Studies →</a>
-      </nav>
-      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" id="nav-toggle-btn"><span></span></button>
+<body id="top">
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="Hien Nguyen, top of the page"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#F38020"/><text x="32" y="43.5" text-anchor="middle" font-family="Atkinson Hyperlegible Next, Helvetica, Arial, sans-serif" font-size="31" font-weight="800" letter-spacing="-1" fill="#202124">HN</text></svg></a>
+    <nav aria-label="Sections of this page">
+      <ul class="nav-links">
+        <li><a class="link" href="#work">Work</a></li>
+        <li><a class="link" href="#research">Research</a></li>
+        <li><a class="link" href="#writing">Writing</a></li>
+        <li><a class="link" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap">
+      <h1 class="name" id="name"><span class="name-mark">Hien Nguyen</span></h1>
+      <p class="role">Security engineer and researcher in application, API and cloud security.</p>
+      <dl class="facts">
+        <div><dt>Work</dt><dd>Security roles at VNPT Technology, 1Pay and Fossil Group, from 2016 to 2023</dd></div>
+        <div><dt>Study</dt><dd>Master’s degree in Cybersecurity, University of Padova, expected April 2027</dd></div>
+        <div><dt>Practice</dt><dd><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/">Hien Nguyen Cybersecurity</a>, my independent consultancy, since April 2026</dd></div>
+        <div><dt>Based in</dt><dd>Padova, Italy</dd></div>
+        <div><dt>Open to</dt><dd>Remote cybersecurity roles worldwide, available now</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="mailto:hienntt.kma@gmail.com">Email me</a>
+        <a class="link" href="https://www.linkedin.com/in/hienntt/">LinkedIn</a>
+        <a class="link" href="https://github.com/hienntt93">GitHub</a>
+      </div>
+      <figure class="scan" aria-hidden="true">
+        <div class="scan-grid">
+          <div class="scan-names"><span>Application</span><span>API</span><span>Cloud</span></div>
+          <div class="scan-lanes">
+            <span class="scan-lane"><span class="find" style="--t: 0.26"></span><span class="find" style="--t: 0.72"></span></span>
+            <span class="scan-lane"><span class="find" style="--t: 0.5"></span></span>
+            <span class="scan-lane"><span class="find" style="--t: 0.14"></span><span class="find" style="--t: 0.88"></span></span>
+            <span class="probe"><svg class="shield" width="28" height="32" viewBox="0 0 28 32"><path class="shield-body" d="M14 1.5 26 6v8.5c0 7.7-5.1 13.5-12 16-6.9-2.5-12-8.3-12-16V6z"/><path class="shield-check" d="m8.5 15.8 3.9 3.9 7.1-8"/></svg><span class="probe-line"></span></span>
+          </div>
+        </div>
+        <p class="scan-note">What I test, layer by layer.</p>
+      </figure>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-headline">
-      <div class="container hero-inner">
-        <p class="hero-byline" id="hero-byline">Hien Nguyen · Security Engineer &amp; Consultant</p>
-        <h1 id="hero-headline" class="hero-headline">Security engineer helping SaaS and fintech teams reduce risk and ship safely</h1>
-        <p class="hero-subheadline">I work across cloud security (AWS, GCP), web and API security, penetration testing, Kubernetes, and DevSecOps. I secure infrastructure, validate real attack paths, and deliver remediation plans teams can implement—so you ship safely and stay audit-ready.</p>
-        <p class="hero-bridge">Consulting: <a href="/hien-cybersecurity/">Hien Nguyen Cybersecurity</a> — services, case studies, reports, and blog.</p>
-        <p class="hero-credibility">Cloud (AWS/GCP) · Web &amp; API security · Penetration testing · Kubernetes · DevSecOps · Compliance (SOC 2, ISO 27001, PCI)</p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-primary">Book a consultation</a>
-          <a href="/hien-cybersecurity/services/" class="btn btn-secondary">View consulting services</a>
-          <a href="/hien-cybersecurity/case-studies/" class="hero-link-tertiary">Case studies</a>
-        </div>
-        <p class="hero-reassurance">Remote, EU timezone · Response within 24–48 hours · Proposal tailored to your scope</p>
+  <figure class="career" aria-hidden="true">
+    <div class="wrap">
+      <div class="career-grid">
+        <div class="span lane-1" style="grid-column: 11 / 33; --i: 0"><span class="span-line"></span><span class="span-label"><span class="span-name">VNPT Technology</span><span class="span-when">2016–2018</span></span></div>
+        <div class="span lane-1" style="grid-column: 33 / 44; --i: 1"><span class="span-line"></span><span class="span-label"><span class="span-name">1Pay</span><span class="span-when">2018–2019</span></span></div>
+        <div class="span lane-1" style="grid-column: 44 / 89; --i: 2"><span class="span-line"></span><span class="span-label"><span class="span-name">Fossil Group</span><span class="span-when">2019–2023</span></span></div>
+        <div class="span lane-1 open end" style="grid-column: 124 / 133; --i: 4"><span class="span-line"></span><span class="span-label"><span class="span-name">Hien Nguyen Cybersecurity</span><span class="span-when">since April 2026</span></span></div>
+        <div class="span lane-2 open" style="grid-column: 82 / 133; --i: 3"><span class="span-line"></span><span class="span-label"><span class="span-name">Master’s degree in Cybersecurity, University of Padova</span><span class="span-when">October 2022 to April 2027, expected</span></span></div>
+        <span class="year" style="grid-column: 1 / span 12">2016</span>
+        <span class="year" style="grid-column: 13 / span 12">2017</span>
+        <span class="year" style="grid-column: 25 / span 12">2018</span>
+        <span class="year" style="grid-column: 37 / span 12">2019</span>
+        <span class="year" style="grid-column: 49 / span 12">2020</span>
+        <span class="year" style="grid-column: 61 / span 12">2021</span>
+        <span class="year" style="grid-column: 73 / span 12">2022</span>
+        <span class="year" style="grid-column: 85 / span 12">2023</span>
+        <span class="year" style="grid-column: 97 / span 12">2024</span>
+        <span class="year" style="grid-column: 109 / span 12">2025</span>
+        <span class="year" style="grid-column: 121 / span 12">2026</span>
       </div>
-    </section>
-
-    <!-- Trust strip -->
-    <section class="trust-strip" aria-label="Trust indicators">
-      <div class="container trust-inner">
-        <span class="trust-item"><span class="trust-icon" aria-hidden="true"></span> Find and fix critical attack paths</span>
-        <span class="trust-item"><span class="trust-icon" aria-hidden="true"></span> Cloud &amp; app security for SaaS and fintech</span>
-        <span class="trust-item"><span class="trust-icon" aria-hidden="true"></span> DevSecOps and audit-ready controls</span>
-        <span class="trust-item"><span class="trust-icon" aria-hidden="true"></span> Clear remediation plans and executive summaries</span>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container">
-        <h2 id="about-title" class="section-title">About</h2>
-        <p class="consulting-intro">I'm a security engineer with 7+ years in offensive security, cloud security (AWS/GCP), and DevSecOps. I help SaaS and fintech teams reduce risk and ship safely—through audits, penetration testing, and security architecture. For more on background and approach, see <a href="/hien-cybersecurity/about/">About</a> on the consulting site.</p>
-      </div>
-    </section>
-
-    <!-- Specialization -->
-    <section id="specialization" class="section services" aria-labelledby="specialization-title">
-      <div class="container">
-        <h2 id="specialization-title" class="section-title">Specialization</h2>
-        <p class="consulting-intro">My work spans application security, cloud security, and delivery pipelines — focused on practical outcomes for product and engineering teams.</p>
-        <div class="services-grid">
-          <article class="service-card">
-            <h3 class="service-name">Web &amp; API security</h3>
-            <p class="service-outcome">Auth/authz review, OWASP-focused testing, and developer-ready findings.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Cloud security (AWS/GCP)</h3>
-            <p class="service-outcome">IAM design, exposure review, logging/monitoring readiness, and scalable guardrails.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Kubernetes &amp; container security</h3>
-            <p class="service-outcome">Cluster and workload hardening, isolation, secrets handling, and deployment risks.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">DevSecOps / CI-CD security</h3>
-            <p class="service-outcome">Secure pipelines, dependency trust, secrets management, and release controls.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Security architecture for SaaS</h3>
-            <p class="service-outcome">Threat modeling, multi-tenant patterns, and compliance-aware control choices.</p>
-          </article>
-        </div>
-        <p class="consulting-cta-wrap">
-          <a href="/hien-cybersecurity/services/" class="btn btn-primary">View consulting services</a>
-          <a href="/hien-cybersecurity/case-studies/" class="btn btn-secondary">Read case studies</a>
-        </p>
-        <div class="explore-details" aria-label="Explore consulting site">
-          <span class="explore-details-label">Explore details:</span>
-          <a href="/hien-cybersecurity/services/">Services</a>
-          <a href="/hien-cybersecurity/case-studies/">Case studies</a>
-          <a href="/hien-cybersecurity/reports/">Reports</a>
-          <a href="/hien-cybersecurity/blog/">Blog</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proof of experience -->
-    <section id="proof" class="section who" aria-labelledby="proof-title">
-      <div class="container">
-        <h2 id="proof-title" class="section-title">Proof of experience</h2>
-        <ul class="who-list" role="list">
-          <li>Worked in production environments for SaaS, fintech, and high-throughput systems</li>
-          <li>Secured APIs and web apps handling sensitive customer data and business-critical workflows</li>
-          <li>Reviewed and hardened AWS/GCP accounts: IAM, storage, networking, logging, and monitoring</li>
-          <li>Collaborated with engineers through tickets and PRs to drive fixes to completion</li>
-          <li>Supported audit readiness by mapping controls to real engineering practices (not just documentation)</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Impact / results -->
-    <section id="impact" class="section proof" aria-labelledby="impact-title">
-      <div class="container">
-        <h2 id="impact-title" class="section-title">Impact / results</h2>
-        <div class="services-grid">
-          <article class="service-card">
-            <h3 class="service-name">Critical attack paths</h3>
-            <p class="service-outcome">Identified and validated exploitation paths with clear impact and practical fixes.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">API authorization flaws</h3>
-            <p class="service-outcome">Found role boundary and access-control issues and helped teams close them with re-testable remediation.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Cloud misconfiguration risk</h3>
-            <p class="service-outcome">Reduced exposure from public access and over-permissive IAM; improved logging and alerting posture.</p>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Audit readiness outcomes</h3>
-            <p class="service-outcome">Helped teams move toward SOC 2 / ISO 27001 readiness with engineering-friendly evidence and control choices.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tools & technologies -->
-    <section id="tools" class="section" aria-labelledby="tools-title">
-      <div class="container">
-        <h2 id="tools-title" class="section-title">Tools &amp; technologies</h2>
-        <div class="services-grid tool-stack">
-          <article class="service-card">
-            <h3 class="service-name">Cloud</h3>
-            <div class="tool-badges" aria-label="Cloud tools">
-              <span class="tool-badge">AWS</span>
-              <span class="tool-badge">GCP</span>
-              <span class="tool-badge">IAM</span>
-              <span class="tool-badge">Networking</span>
-              <span class="tool-badge">Logging</span>
-            </div>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Application security</h3>
-            <div class="tool-badges" aria-label="Application security tools">
-              <span class="tool-badge">Web</span>
-              <span class="tool-badge">APIs</span>
-              <span class="tool-badge">OWASP</span>
-              <span class="tool-badge">Threat modeling</span>
-            </div>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Detection &amp; monitoring</h3>
-            <div class="tool-badges" aria-label="Monitoring and detection">
-              <span class="tool-badge">Telemetry</span>
-              <span class="tool-badge">Alerting</span>
-              <span class="tool-badge">Signal quality</span>
-              <span class="tool-badge">Incident readiness</span>
-            </div>
-          </article>
-          <article class="service-card">
-            <h3 class="service-name">Automation</h3>
-            <div class="tool-badges" aria-label="Automation">
-              <span class="tool-badge">CI/CD</span>
-              <span class="tool-badge">Policy-as-code</span>
-              <span class="tool-badge">Secrets</span>
-              <span class="tool-badge">Release controls</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security philosophy -->
-    <section id="philosophy" class="section" aria-labelledby="philosophy-title">
-      <div class="container">
-        <h2 id="philosophy-title" class="section-title">Security philosophy</h2>
-        <p class="consulting-intro">I focus on security that holds up in real engineering environments: fast shipping, multiple environments, legacy constraints, and limited time.</p>
-        <ul class="philosophy-list" role="list">
-          <li><strong>Risk-based, not checklist-based:</strong> prioritize what can realistically be exploited and what has business impact.</li>
-          <li><strong>Evidence over opinions:</strong> demonstrate attack paths and misconfigurations clearly, then map fixes to concrete actions.</li>
-          <li><strong>Fixes teams can maintain:</strong> guardrails and patterns that reduce repeated work, not one-off hardening.</li>
-          <li><strong>Security as an engineering partner:</strong> decisions that respect product timelines while improving baseline security over time.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Research & Writing -->
-    <section id="research" class="section research-writing" aria-labelledby="research-title">
-      <div class="container">
-        <h2 id="research-title" class="section-title">Research &amp; writing</h2>
-        <p class="research-intro">Selected writeups and deliverable examples live on <a href="/hien-cybersecurity/">Hien Nguyen Cybersecurity</a>.</p>
-        <ul class="research-links" role="list">
-          <li><a href="/research/">Research Index</a></li>
-          <li><a href="/hien-cybersecurity/case-studies/">Case studies</a></li>
-          <li><a href="/hien-cybersecurity/blog/">Blog</a></li>
-          <li><a href="/hien-cybersecurity/reports/">Reports</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Featured Research -->
-    <section id="featured-research" class="section" aria-labelledby="featured-research-title">
-      <div class="container">
-        <h2 id="featured-research-title" class="section-title">Featured research</h2>
-        <p class="consulting-intro">Threat research series and write-ups for recruiters and clients. One place to see depth in AppSec, cloud security, and offensive security.</p>
-        <div class="featured-research-grid">
-          <article class="series-card">
-            <h3 class="series-card-title"><a href="/research/">Research Index</a></h3>
-            <p class="series-card-desc">Hub for threat research series, technical write-ups, blog, and case studies. Start here to scan the full portfolio.</p>
-            <a href="/research/" class="btn btn-secondary" style="margin-top: 0.5rem;">View Research Index</a>
-          </article>
-          <article class="series-card">
-            <h3 class="series-card-title"><a href="/research/threat-research-series/">Threat Research Series</a></h3>
-            <p class="series-card-desc">Curated multi-post series: SaaS security, cloud IAM, API abuse. Structured for quick scanning and deep reading.</p>
-            <a href="/research/threat-research-series/" class="btn btn-ghost" style="margin-top: 0.5rem;">View series</a>
-          </article>
-          <article class="series-card">
-            <h3 class="series-card-title"><a href="/research/write-ups/">Write-ups</a></h3>
-            <p class="series-card-desc">Technical write-ups with methodology, findings, and remediation. Tied to blog and case studies.</p>
-            <a href="/research/write-ups/" class="btn btn-ghost" style="margin-top: 0.5rem;">View write-ups</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- For Recruiters / For Clients -->
-    <section id="for-recruiters-clients" class="section cta" aria-labelledby="audience-title">
-      <div class="container">
-        <h2 id="audience-title" class="section-title">For recruiters &amp; clients</h2>
-        <div class="services-grid" style="grid-template-columns: 1fr;">
-          <article class="audience-mini-section" id="for-recruiters">
-            <h3 class="service-name">For recruiters &amp; hiring managers</h3>
-            <p>Hiring for <strong>Security Engineer</strong>, <strong>Security Researcher</strong>, <strong>AppSec</strong>, <strong>Cloud Security</strong>, or <strong>DevSecOps</strong>? I have 7+ years across offensive security, cloud (AWS/GCP), and application security. Evidence: <a href="/research/">Research Index</a>, <a href="/hien-cybersecurity/case-studies/">case studies</a>, and <a href="/hien-cybersecurity/blog/">blog</a>. Remote, EU timezone. Happy to discuss fit and share a CV.</p>
-            <a href="#contact" class="btn btn-primary">Contact me</a>
-          </article>
-          <article class="audience-mini-section" id="for-clients">
-            <h3 class="service-name">For consulting clients (SaaS / fintech)</h3>
-            <p>Scoped security testing, cloud audits, or architecture review. See <a href="/hien-cybersecurity/services/">services</a>, <a href="/hien-cybersecurity/case-studies/">case studies</a>, and <a href="/hien-cybersecurity/reports/">report deliverables</a>. Custom proposal after scoping; response within 24–48 hours.</p>
-            <a href="/hien-cybersecurity/services/" class="btn btn-primary">View services</a>
-            <a href="/hien-cybersecurity/contact/" class="btn btn-secondary">Book consultation</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 id="contact-title" class="section-title">Contact</h2>
-        <p class="contact-availability"><strong>Available:</strong> Remote, Europe</p>
-        <p class="contact-response"><strong>Response time:</strong> Within 24–48 hours</p>
-        <div class="contact-cards">
-          <article class="contact-card" aria-labelledby="contact-email-heading">
-            <h3 id="contact-email-heading" class="contact-card-title">Email</h3>
-            <p class="contact-card-desc">Reach out directly for consulting inquiries, quick advice sessions, or to discuss scope.</p>
-            <a href="mailto:hienntt.kma@gmail.com" class="btn btn-primary btn-block">Email me</a>
-            <a href="/hien-cybersecurity/contact/" class="btn btn-ghost btn-block contact-card-secondary">Full intake form →</a>
-          </article>
-          <article class="contact-card" aria-labelledby="contact-checklist-heading">
-            <h3 id="contact-checklist-heading" class="contact-card-title">What to include</h3>
-            <ul class="contact-checklist" role="list">
-              <li>Company / project</li>
-              <li>Engagement type (e.g. audit, testing, advisory)</li>
-              <li>Scope (apps, environments, compliance goals)</li>
-              <li>Timeline and deadlines</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Security Advice -->
-    <section id="quick-advice" class="section quick-advice" aria-labelledby="quick-advice-title">
-      <div class="container">
-        <h2 id="quick-advice-title" class="section-title">Quick Security Advice</h2>
-        <p class="quick-advice-intro">Professional micro-consulting for focused outcomes. Session rates are flexible based on scope—contact me for details.</p>
-        <div class="quick-advice-grid">
-          <article class="offer-card" aria-labelledby="offer-1-title">
-            <h3 id="offer-1-title" class="offer-title">Cybersecurity Career Advice</h3>
-            <p class="offer-price">Flexible session rate</p>
-            <p class="offer-best-for">Best for: students and early professionals</p>
-            <ul class="offer-includes" role="list">
-              <li>What to learn next (roadmap)</li>
-              <li>CV / LinkedIn feedback</li>
-              <li>Interview preparation pointers</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary btn-block">Request a session</a>
-          </article>
-          <article class="offer-card" aria-labelledby="offer-2-title">
-            <h3 id="offer-2-title" class="offer-title">Security Consultation</h3>
-            <p class="offer-price">Flexible session rate</p>
-            <p class="offer-best-for">Best for: individuals and small teams</p>
-            <ul class="offer-includes" role="list">
-              <li>Cloud/App security Q&amp;A</li>
-              <li>Architecture second opinion</li>
-              <li>Next steps &amp; remediation plan</li>
-            </ul>
-            <a href="#contact" class="btn btn-secondary btn-block">Request a session</a>
-          </article>
-        </div>
-        <p class="quick-advice-reassurance">Remote, EU timezone • Response within 24–48 hours • Tailored proposals for full engagements</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-col footer-col-consulting">
-        <h3 class="footer-col-title">Consulting (Hien Nguyen Cybersecurity)</h3>
-        <nav class="footer-nav" aria-label="Consulting site">
-          <a href="/research/">Research Index</a>
-          <a href="/research/threat-research-series/">Threat Research Series</a>
-          <a href="/research/write-ups/">Write-ups</a>
-          <a href="/hien-cybersecurity/services/">Services</a>
-          <a href="/hien-cybersecurity/case-studies/">Case studies</a>
-          <a href="/hien-cybersecurity/reports/">Reports</a>
-          <a href="/hien-cybersecurity/blog/">Blog</a>
-        </nav>
-      </div>
-      <div class="footer-col footer-col-connect">
-        <h3 class="footer-col-title">Connect</h3>
-        <nav class="footer-nav" aria-label="Connect">
-          <a href="https://github.com/hienntt93" rel="noopener noreferrer" target="_blank">GitHub</a>
-          <a href="https://linkedin.com/in/hienntt" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-          <a href="mailto:hienntt.kma@gmail.com">Email</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </div>
-      <p class="footer-copy">&copy; <span id="year"></span> Hien Nguyen. All rights reserved.</p>
+      <p class="career-note">Work and study, drawn to scale by month.</p>
     </div>
-  </footer>
+  </figure>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap split">
+      <h2 id="work-title">Work</h2>
+      <div class="body">
+        <article class="job">
+          <h3>Independent security consultant, Hien Nguyen Cybersecurity</h3>
+          <p class="when">Since April 2026, Padova</p>
+          <p class="what">I offer application, API and cloud security assessments to SaaS teams. <a class="link" href="https://hienntt93.github.io/hien-cybersecurity/">The consulting site</a> explains what I test, how I work and what a report contains.</p>
+        </article>
+        <article class="job">
+          <h3>Security Engineer, Fossil Group</h3>
+          <p class="when">Aug 2019 – Apr 2023, Vietnam</p>
+          <p class="what">Security audits of AWS and GCP accounts. Penetration testing and secure code review of Android and iOS apps, in Java, Kotlin and Swift. Security checks built into the CI/CD pipeline. Vulnerability detection and response with Splunk, CrowdStrike, Rapid7 and ScoutSuite. Security training for developers, and phishing exercises. Worked with security engineers in the US, India, Hong Kong and Switzerland.</p>
+        </article>
+        <article class="job">
+          <h3>IT Security Specialist, 1Pay Vietnam</h3>
+          <p class="when">Sep 2018 – Aug 2019</p>
+          <p class="what">Sole owner of application security for an e-wallet: penetration testing of the mobile app and of the web and operations portals. Wrote the security policy, following NIST with references to PCI DSS. Trained developers and QA engineers.</p>
+        </article>
+        <article class="job">
+          <h3>Security Engineer, VNPT Technology</h3>
+          <p class="when">Nov 2016 – Aug 2018</p>
+          <p class="what">Penetration testing of web, mobile and desktop applications and of IoT firmware and platforms, for a maker of telecom and IoT products. Vulnerability management and network assessments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    (function() {
-      var root = document.documentElement;
-      var btn = document.getElementById('theme-toggle-btn');
-      if (!btn) return;
-      function getTheme() { return root.dataset.theme || 'dark'; }
-      function setTheme(theme) {
-        theme = theme === 'light' ? 'light' : 'dark';
-        root.dataset.theme = theme;
-        try { localStorage.setItem('theme', theme); } catch (e) {}
-        btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-        btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-        btn.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      }
-      setTheme(getTheme());
-      btn.addEventListener('click', function() { setTheme(getTheme() === 'dark' ? 'light' : 'dark'); });
-    })();
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap split">
+      <h2 id="skills-title">Skills</h2>
+      <div class="body">
+        <dl class="skills">
+          <div><dt>Testing</dt><dd>Web, API, mobile (Android, iOS) and desktop applications; IoT firmware and platforms; secure code review in Java, Kotlin and Swift</dd></div>
+          <div><dt>Cloud</dt><dd>Security audits of AWS (IAM, CloudTrail, GuardDuty, S3, EC2, Lambda) and GCP (IAM, Security Command Center, Cloud Armor); Kubernetes (EKS, GKE); CI/CD pipelines</dd></div>
+          <div><dt>Operations</dt><dd>Vulnerability management; detection and response with Splunk, CrowdStrike and Rapid7</dd></div>
+          <div><dt>Policy</dt><dd>Security policy following NIST, with PCI DSS references; security training for developers</dd></div>
+          <div><dt>Tools</dt><dd>Burp Suite, OWASP ZAP, Nmap, Amass, Prowler, ScoutSuite, Python</dd></div>
+          <div><dt>Languages</dt><dd>English (fluent) and Vietnamese (native)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-    (function() {
-      var nav = document.getElementById('site-nav');
-      var toggle = document.getElementById('nav-toggle-btn');
-      if (!toggle || !nav) return;
-      function setOpen(open) {
-        nav.classList.toggle('nav-open', open);
-        toggle.setAttribute('aria-expanded', open);
-        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-        document.body.style.overflow = open ? 'hidden' : '';
-      }
-      toggle.addEventListener('click', function() { setOpen(!nav.classList.contains('nav-open')); });
-      nav.querySelectorAll('a').forEach(function(a) {
-        a.addEventListener('click', function() { setOpen(false); });
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && nav.classList.contains('nav-open')) setOpen(false);
-      });
-    })();
-  </script>
+  <section class="section band" id="research" aria-labelledby="research-title">
+    <div class="wrap split">
+      <h2 id="research-title">Research and study</h2>
+      <div class="body study">
+        <div class="part">
+          <h3>Master’s degree in Cybersecurity, University of Padova</h3>
+          <p class="when">October 2022 to April 2027, expected</p>
+          <p>Coursework includes Advanced Cryptography, Network Security, AI-Driven Security and Cloud Security.</p>
+        </div>
+        <div class="part">
+          <h3>Research area: security of xApps in O-RAN networks</h3>
+          <p>O-RAN opens the radio access network of mobile operators to software from many vendors. Its xApps are applications that run on the Near-Real-Time RAN Intelligent Controller (Near-RT RIC) and steer parts of the network, so one that misbehaves can disturb it. My research is on detecting such an xApp while the network runs, and on explaining each alarm in terms an operator can check.</p>
+        </div>
+        <div class="part">
+          <h3>Interests</h3>
+          <p>Cloud-native security, runtime detection, DevSecOps, and machine learning for security analytics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="writing" aria-labelledby="writing-title">
+    <div class="wrap split">
+      <h2 id="writing-title">Writing</h2>
+      <div class="body reading">
+        <p class="lead">Practical guides for engineering teams, published on my consulting site in March 2026.</p>
+        <h3>Application and API security</h3>
+        <ul class="dashes">
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/owasp-api-security-top-10-explained-for-saas/">API Security Testing Guide: OWASP API Top 10 for SaaS and Fintech</a></li>
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/top-web-application-vulnerabilities-saas/">Top Web Application Vulnerabilities in SaaS Platforms: What to Test and Fix First</a></li>
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/common-saas-security-risks/">Common SaaS Security Risks: What Engineering and Security Teams Should Address First</a></li>
+        </ul>
+        <h3>Cloud security and audits</h3>
+        <ul class="dashes">
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/aws-security-audit-checklist/">AWS Security Audit Checklist: What Auditors Check and How to Prepare</a></li>
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/how-saas-startups-fail-aws-security-audits/">How SaaS Startups Fail AWS Security Audits (and How to Pass Without Slowing Down)</a></li>
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/how-startups-prepare-soc2-security-reviews/">How Startups Prepare for SOC 2 Security Reviews: A Practical Guide for Engineering Leads</a></li>
+        </ul>
+        <h3>Kubernetes</h3>
+        <ul class="dashes">
+          <li><a class="link" href="https://hienntt93.github.io/hien-cybersecurity/blog/top-10-kubernetes-security-mistakes/">Kubernetes Security Best Practices: Top 10 Mistakes and How to Fix Them</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <h2 id="contact-title">Contact</h2>
+      <div class="body">
+        <p class="lead">Write to me about a role, a research position or a collaboration.</p>
+        <div class="reach">
+          <a class="btn" href="mailto:hienntt.kma@gmail.com">Email me</a>
+          <span class="address">hienntt.kma@gmail.com</span>
+        </div>
+        <p style="margin-top: 1.5rem">Find me on <a class="link" href="https://www.linkedin.com/in/hienntt/">LinkedIn</a> and <a class="link" href="https://github.com/hienntt93">GitHub</a>.</p>
+        <p>To have an application, an API or a cloud account tested, see <a class="link" href="https://hienntt93.github.io/hien-cybersecurity/">Hien Nguyen Cybersecurity</a>, which explains what I test and how.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Hien Nguyen, Padova, Italy</p>
+    <ul>
+      <li><a href="https://hienntt93.github.io/hien-cybersecurity/">Hien Nguyen Cybersecurity</a></li>
+      <li><a href="https://hienntt93.github.io/research/">Articles by subject</a></li>
+      <li><a href="https://www.linkedin.com/in/hienntt/">LinkedIn</a></li>
+      <li><a href="https://github.com/hienntt93">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="scan-track" aria-hidden="true"><span class="scan-bar"></span><span class="scan-rider"><svg width="18" height="21" viewBox="0 0 28 32"><path class="shield-body" d="M14 1.5 26 6v8.5c0 7.7-5.1 13.5-12 16-6.9-2.5-12-8.3-12-16V6z"/><path class="shield-check" d="m8.5 15.8 3.9 3.9 7.1-8"/></svg></span></div>
 </body>
 </html>
